@@ -1124,7 +1124,7 @@ class MimicSdCardFsm extends BridgeModule {
       state,
       readyForData,
       Const(0, width: sdStatusReadyForDataBit),
-    ].swizzle().named('card_status');
+    ].concat().named('card_status');
 
     // The link raises both in the same clock for a frame that it framed and
     // whose CRC7 it accepted. cmd_crc_ok is a register that reads 0 in
@@ -1448,7 +1448,11 @@ class MimicSdCardFsm extends BridgeModule {
     // idle on the first edge after the reset, so the state does not move at
     // the release.
     output('card_state') <=
-        mux(reset, Const(sdCardStateIdle, width: sdCardStateBits), state);
+        mux<Logic>(
+          reset,
+          Const(sdCardStateIdle, width: sdCardStateBits),
+          state,
+        );
     output('resp_start') <= respGo;
     output('resp_data') <= respDataReg;
     output('resp_kind') <= respKindReg;
@@ -1465,8 +1469,8 @@ class MimicSdCardFsm extends BridgeModule {
     output('reg_data') <= regDataReg;
     output('reg_bytes') <= regBytesReg;
     output('go_idle') <= goIdleReg;
-    output('bus_wide') <= mux(reset, Const(0), busWide);
-    output('high_speed') <= mux(reset, Const(0), highSpeedReg);
+    output('bus_wide') <= mux<Logic>(reset, Const(0), busWide);
+    output('high_speed') <= mux<Logic>(reset, Const(0), highSpeedReg);
   }
 
   /// The command set of the card.
@@ -1768,13 +1772,17 @@ class MimicSdCardFsm extends BridgeModule {
                     (group == 1 ? asksHighSpeed : Const(0)))
                 .named('switch_granted_group$group'),
     };
-    final current1 = mux(inputs.highSpeed, selectHighSpeed, selectDefault);
+    final current1 = mux<Logic>(
+      inputs.highSpeed,
+      selectHighSpeed,
+      selectDefault,
+    );
     final selections = <Logic>[
       for (var group = sdSwitchGroups; group >= 1; group--)
-        mux(
+        mux<Logic>(
           grantedOf[group]!,
           group == 1
-              ? mux(asked1.eq(noChange), current1, asked1)
+              ? mux<Logic>(asked1.eq(noChange), current1, asked1)
               : selectDefault,
           selectMissing,
         ).named('switch_sel_group$group'),
@@ -1807,7 +1815,7 @@ class MimicSdCardFsm extends BridgeModule {
       ),
       ...selections,
       switchBase.slice(sdSwitchSelectionLsb - 1, 0),
-    ].swizzle().named('switch_status');
+    ].concat().named('switch_status');
 
     // The SCR is shorter than the register port, and the sender puts the
     // byte that goes out FIRST in the most significant byte. The value
@@ -1816,8 +1824,8 @@ class MimicSdCardFsm extends BridgeModule {
     final scrValue = [
       Const(sdCardScrValue, width: sdScrBytes * 8),
       Const(0, width: sdCardRegTxBits - sdScrBytes * 8),
-    ].swizzle().named('scr_value');
-    final ssrValue = mux(
+    ].concat().named('scr_value');
+    final ssrValue = mux<Logic>(
       inputs.busWide,
       Const(
         BigInt.from(sdCardSsrValue) | sdSsrBusWidth4Bit,
@@ -1874,7 +1882,7 @@ class MimicSdCardFsm extends BridgeModule {
     // busy for the first sdOpCondBusyPolls answers and ready after that.
     final pollLimit = Const(sdOpCondBusyPolls, width: sdOpCondPollBits);
     final powerUpDone = inputs.opCondPoll.gte(pollLimit).named('power_up_done');
-    final nextPoll = mux(
+    final nextPoll = mux<Logic>(
       powerUpDone,
       inputs.opCondPoll,
       inputs.opCondPoll + Const(1, width: sdOpCondPollBits),
@@ -1883,7 +1891,7 @@ class MimicSdCardFsm extends BridgeModule {
     // The OCR that an R3 carries. sd_regs.dart builds both words, so the
     // voltage window and the capacity bit cannot drift from the register
     // that the host reads anywhere else.
-    final ocr = mux(
+    final ocr = mux<Logic>(
       powerUpDone,
       Const(sdOcr(), width: sdCardStatusBits),
       Const(sdOcr(ready: false), width: sdCardStatusBits),
@@ -1894,7 +1902,7 @@ class MimicSdCardFsm extends BridgeModule {
     final ifCond = [
       Const(0, width: sdCardStatusBits - sdIfCondEchoBits),
       inputs.arg.slice(sdIfCondEchoBits - 1, 0),
-    ].swizzle().named('if_cond_echo');
+    ].concat().named('if_cond_echo');
 
     // The card status that an R1 carries, with the two flag bits of this
     // command on top of the state fields.
@@ -1937,8 +1945,8 @@ class MimicSdCardFsm extends BridgeModule {
       status[sdStatusIllegalCommandBit],
       status[sdStatusErrorBit],
       status.slice(sdR6StatusLowBits - 1, 0),
-    ].swizzle().named('r6_status');
-    final publishedRca = [cardRca, r6Status].swizzle().named('published_rca');
+    ].concat().named('r6_status');
+    final publishedRca = [cardRca, r6Status].concat().named('published_rca');
 
     // The register that an R2 carries. The link sends these 128 bits with
     // nothing added, because the CRC7 and the end bit are already in the
@@ -1949,7 +1957,7 @@ class MimicSdCardFsm extends BridgeModule {
     // a port, because the runtime owns the capacity and the timing of the
     // card and writes the whole register.
     final sendLong = (sendCid | sendCsd).named('send_long');
-    final longData = mux(
+    final longData = mux<Logic>(
       sendCsd,
       inputs.csd,
       Const(cid, width: sdResponseRegBits),
@@ -1957,15 +1965,15 @@ class MimicSdCardFsm extends BridgeModule {
 
     // An illegal CMD8 answers R1 and not R7, because the echo of an R7
     // carries no field that can hold ILLEGAL_COMMAND.
-    final payload = mux(
+    final payload = mux<Logic>(
       sendOpCond,
       ocr,
-      mux(sendIfCond, ifCond, mux(sendRca, publishedRca, status)),
+      mux<Logic>(sendIfCond, ifCond, mux<Logic>(sendRca, publishedRca, status)),
     ).named('resp_payload');
-    final kind = mux(
+    final kind = mux<Logic>(
       sendLong,
       Const(sdRespKindR2, width: sdRespKindBits),
-      mux(
+      mux<Logic>(
         sendOpCond,
         Const(sdRespKindR3, width: sdRespKindBits),
         Const(sdRespKindR1, width: sdRespKindBits),
@@ -1975,31 +1983,31 @@ class MimicSdCardFsm extends BridgeModule {
     // The card reaches ready on the ACMD41 that reports the power-up done,
     // which is the move that the state diagram of the specification gives.
     final goReady = (sendOpCond & powerUpDone).named('go_ready');
-    final nextState = mux(
+    final nextState = mux<Logic>(
       isCmd0,
       idleState,
-      mux(
+      mux<Logic>(
         goReady,
         readyState,
-        mux(
+        mux<Logic>(
           sendCid,
           identState,
-          mux(
+          mux<Logic>(
             sendRca,
             stbyState,
-            mux(
+            mux<Logic>(
               selectCard,
               tranState,
-              mux(
+              mux<Logic>(
                 deselectCard,
                 stbyState,
-                mux(
+                mux<Logic>(
                   readBlock,
                   dataState,
-                  mux(
+                  mux<Logic>(
                     writeBlock,
                     rcvState,
-                    mux(
+                    mux<Logic>(
                       stopTransmission & ~inPrgState,
                       tranState,
                       inputs.state,
@@ -2037,7 +2045,7 @@ class MimicSdCardFsm extends BridgeModule {
                   sendStatus)
               .named('decode_respond'),
       kind: kind,
-      data: mux(
+      data: mux<Logic>(
         sendLong,
         longData,
         _shortResponse(index, payload),
@@ -2050,12 +2058,12 @@ class MimicSdCardFsm extends BridgeModule {
       writeLba: inputs.arg,
       writeMulti: writeMulti,
       regSend: (sendScr | sendSwitch | sendSdStatus).named('reg_send_any'),
-      regData: mux(
+      regData: mux<Logic>(
         sendSwitch,
         switchStatus,
-        mux(sendSdStatus, ssrValue, scrValue),
+        mux<Logic>(sendSdStatus, ssrValue, scrValue),
       ).named('reg_data_sel'),
-      regBytes: mux(
+      regBytes: mux<Logic>(
         sendScr,
         Const(sdScrBytes, width: sdDataTxLenBits),
         Const(sdSsrBytes, width: sdDataTxLenBits),
@@ -2131,7 +2139,7 @@ Logic _statusWithBit(Logic status, int bit, Logic set) {
     if (above > 0) Const(0, width: above),
     set,
     if (bit > 0) Const(0, width: bit),
-  ].swizzle();
+  ].concat();
   return status | mask;
 }
 
@@ -2148,5 +2156,5 @@ Logic _shortResponse(Logic index, Logic payload) {
     if (pad > 0) Const(0, width: pad),
     index,
     payload,
-  ].swizzle().named('resp_data_word');
+  ].concat().named('resp_data_word');
 }

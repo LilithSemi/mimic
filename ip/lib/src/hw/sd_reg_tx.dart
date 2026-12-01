@@ -137,7 +137,7 @@ class MimicSdRegTx extends BridgeModule {
                 : [
                     shift.slice(maxBytes * 8 - 9, 0),
                     Const(0, width: 8),
-                  ].swizzle())
+                  ].concat())
             .named('reg_tx_shift_next');
 
     Sequential(

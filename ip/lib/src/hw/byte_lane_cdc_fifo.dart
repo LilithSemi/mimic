@@ -65,6 +65,6 @@ class MimicByteLaneCdcFifo extends BridgeModule {
         lanes.map((lane) => lane.output('rd_empty')).reduce((a, b) => a | b);
     output('rd_data') <=
         [for (var i = lanes.length - 1; i >= 0; i--) lanes[i].output('rd_data')]
-            .swizzle();
+            .concat();
   }
 }

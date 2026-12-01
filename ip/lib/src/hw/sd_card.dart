@@ -428,7 +428,7 @@ class MimicSdCard extends BridgeModule
 
   MimicSdCard({
     required this.baseAddress,
-    BusProtocol protocol = BusProtocol.wishbone,
+    HarborFabricKind fabricKind = HarborFabricKind.wishbone,
     String? name,
     int? cacheLines,
   }) : cacheLines = cacheLines ?? sdCacheDefaultLines,
@@ -720,16 +720,18 @@ class MimicSdCard extends BridgeModule
     }
 
     // 12-bit address bus covers 0x000..0xFFF (4 KiB).
+    final clk = input('clk');
+    final reset = input('reset');
+
     bus = BusSlavePort.create(
       module: this,
       name: 'bus',
-      protocol: protocol,
+      kind: fabricKind,
       addressWidth: 12,
       dataWidth: 32,
+      clk: clk,
+      reset: reset,
     );
-
-    final clk = input('clk');
-    final reset = input('reset');
 
     // Read-write storage registers. Reset value 0 for all of them.
     final ctrlReg = Logic(name: 'ctrl_reg', width: 32);
@@ -840,7 +842,7 @@ class MimicSdCard extends BridgeModule
       fillLbaValid,
       fillLbaReg,
       bus.dataIn.getRange(0, sdRequestSeqBits),
-    ].swizzle().named('tag_entry');
+    ].concat().named('tag_entry');
 
     // The tag WAITS for its block. See [tagPending].
     final tagPending = Logic(name: 'tag_pending', width: sdTagChannelBits);
@@ -896,7 +898,7 @@ class MimicSdCard extends BridgeModule
     final consumedWords = input('words_consumed').named('consumed_words');
     final occupancy = (pushWords - consumedWords).named('data_occupancy');
     final channelWords = Const(sdDataInFifoWords, width: sdDataWordCountBits);
-    final freeWords = mux(
+    final freeWords = mux<Logic>(
       occupancy.gte(channelWords),
       Const(0, width: sdDataWordCountBits),
       channelWords - occupancy,
@@ -966,7 +968,7 @@ class MimicSdCard extends BridgeModule
     // does. A block that arrives with no tag remembered takes the entry
     // that names no request and carries no address, which is a block
     // nobody can place, and the card throws it away.
-    final tagWord = mux(
+    final tagWord = mux<Logic>(
       tagPendingValid,
       tagPending,
       Const(0, width: sdTagChannelBits),
@@ -990,7 +992,7 @@ class MimicSdCard extends BridgeModule
       name: 'blocks_pushed_gray_reg',
       width: sdBlockCountBits,
     );
-    final blocksPushedNext = mux(
+    final blocksPushedNext = mux<Logic>(
       blockDoneDelay,
       blocksPushed + Const(1, width: sdBlockCountBits),
       blocksPushed,
@@ -1020,7 +1022,7 @@ class MimicSdCard extends BridgeModule
     // Write one to clear. A bit that the card raises on the same clock a
     // write clears it stays raised, because the set is applied after the
     // clear in the one assignment below.
-    final eventClear = mux(
+    final eventClear = mux<Logic>(
       eventWrite,
       bus.dataIn,
       Const(0, width: 32),
@@ -1048,7 +1050,7 @@ class MimicSdCard extends BridgeModule
       Const(0, width: _eventWriteTimeoutBit - _eventReadTimeoutBit - 1),
       timeoutEvent,
       if (_eventReadTimeoutBit > 0) Const(0, width: _eventReadTimeoutBit),
-    ].swizzle().named('event_set');
+    ].concat().named('event_set');
 
     // CTRL bit 0 gates the card. The SD clock domain reads it.
     output('card_enable') <= ctrlReg[_ctrlEnableBit];
@@ -1227,7 +1229,7 @@ class MimicSdCard extends BridgeModule
                     // that no card ever pushed.
                     CaseItem(Const(MimicReg.reqCount, width: 8), [
                       bus.dataOut <
-                          mux(
+                          mux<Logic>(
                             reqEmpty,
                             Const(0, width: 32),
                             Const(1, width: 32),
@@ -1434,7 +1436,7 @@ class MimicSdCard extends BridgeModule
                     // a count of one makes the following words coherent.
                     CaseItem(Const(MimicReg.reqSnapshotCount, width: 8), [
                       bus.dataOut <
-                          mux(
+                          mux<Logic>(
                             reqEmpty,
                             Const(0, width: 32),
                             Const(1, width: 32),
@@ -1499,7 +1501,7 @@ class MimicSdCard extends BridgeModule
                                         bus.dataIn
                                       else
                                         csdRegs[w],
-                                  ].rswizzle(),
+                                  ].rconcat(),
                           ],
                           orElse: [bus.dataOut < csdRegs[i]],
                         ),

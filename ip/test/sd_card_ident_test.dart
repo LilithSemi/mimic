@@ -211,7 +211,7 @@ class _CsdBridge extends BridgeModule {
       sync.input('dst_reset').srcConnection! <= reset;
       stateBits.add(sync.output('sync_out'));
     }
-    csr.input('card_state').srcConnection! <= stateBits.rswizzle();
+    csr.input('card_state').srcConnection! <= stateBits.rconcat();
 
     // The four SD bring-up counters take the same road the SoC gives them:
     // a gray code out of the SD clock domain, one synchroniser per bit, and

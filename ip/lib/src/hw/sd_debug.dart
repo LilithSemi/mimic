@@ -70,7 +70,7 @@ Logic sdBinaryToGray(Logic value) {
     value[value.width - 1],
     for (var i = value.width - 2; i >= 0; i--) value[i] ^ value[i + 1],
   ];
-  return bits.swizzle();
+  return bits.concat();
 }
 
 /// The binary number whose gray code is [gray], as combinational logic.
@@ -89,7 +89,7 @@ Logic sdGrayToBinary(Logic gray) {
   }
   // `bits` runs from the most significant bit down, and swizzle puts the
   // FIRST element in the most significant place, so it needs no reverse.
-  return bits.swizzle();
+  return bits.concat();
 }
 
 /// A free-running counter in one clock domain, published as a gray code.
@@ -153,7 +153,11 @@ class MimicSdGrayCounter extends BridgeModule {
     // the gray code of that SAME value, so the two never disagree by a
     // clock: a reader of `gray` reads the code of the count the counter
     // holds now.
-    final next = mux(input('inc'), count + Const(1, width: width), count);
+    final next = mux<Logic>(
+      input('inc'),
+      count + Const(1, width: width),
+      count,
+    );
 
     // Both registers reset to 0, and the assert needs NO clock edge. See
     // the class doc: a synchronous reset would leave a counter whose clock
@@ -186,7 +190,7 @@ class MimicSdGrayCounter extends BridgeModule {
     //
     // The gate adds no transition of its own. The registers already hold 0
     // when the reset releases, so the word does not move at the release.
-    output('gray') <= mux(reset, Const(0, width: width), gray);
+    output('gray') <= mux<Logic>(reset, Const(0, width: width), gray);
   }
 }
 
@@ -248,6 +252,6 @@ class MimicSdGraySync extends BridgeModule {
 
     // rswizzle puts element 0 in the least significant bit, which is the
     // bit it came from.
-    output('count') <= sdGrayToBinary(synced.rswizzle());
+    output('count') <= sdGrayToBinary(synced.rconcat());
   }
 }

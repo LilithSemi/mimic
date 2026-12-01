@@ -39,7 +39,8 @@ buildDartApplication (finalAttrs: {
   pubspecLock = lib.importJSON ../../ip/pubspec.lock.json;
 
   gitHashes = {
-    harbor = "sha256-CrtRfSxeyQu1yZ4HV62zalDjy14VVDx+08EJz3YB4A4=";
+    harbor = "sha256-1We9eDlCg4CsTtus5d+e7EEAHUGjOVk/rvkgXcr6/GQ=";
+    rohd_hcl = "sha256-scU9PpBkBrc8qJ/SZpvWCzrp3iDpcChXlS4GcGm7Q0k=";
   };
 
   dartEntryPoints."bin/mimic-genip" = "bin/mimic_genip.dart";

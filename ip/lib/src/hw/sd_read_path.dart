@@ -642,7 +642,7 @@ class MimicSdReadPath extends BridgeModule {
     final lastSeq = Const(1, width: sdRequestSeqBits, fill: true);
     final firstSeq = Const(sdRequestSeqNone + 1, width: sdRequestSeqBits);
     final noneSeq = Const(sdRequestSeqNone, width: sdRequestSeqBits);
-    final seqNext = mux(
+    final seqNext = mux<Logic>(
       seq.eq(lastSeq),
       firstSeq,
       seq + oneSeq,
@@ -837,16 +837,16 @@ class MimicSdReadPath extends BridgeModule {
         .lt(input('num_blocks'))
         .named('read_lba_in_range');
     final blocksLeft = (input('num_blocks') - curLba).named('read_blocks_left');
-    final chunkBlocks = mux(
+    final chunkBlocks = mux<Logic>(
       lbaInRange,
-      mux(
+      mux<Logic>(
         blocksLeft.gt(chunkWide),
         chunkCount,
         blocksLeft.slice(sdRequestBlocksBits - 1, 0),
       ),
       oneBlockCount,
     ).named('read_chunk_blocks');
-    final reqBlocks = mux(
+    final reqBlocks = mux<Logic>(
       multiReg,
       chunkBlocks,
       oneBlockCount,
@@ -867,7 +867,7 @@ class MimicSdReadPath extends BridgeModule {
       seqNext,
       input('epoch'),
       Const(sdRequestOpReadBlocks, width: sdRequestOpBits),
-    ].swizzle().named('req_word0');
+    ].concat().named('req_word0');
 
     final takeStart = (ready & input('start')).named('read_take_start');
 
@@ -953,10 +953,10 @@ class MimicSdReadPath extends BridgeModule {
     );
     final releaseLookup = (inLookup & (input('abort') | abortSeen | ~enable))
         .named('read_release_lookup');
-    final lookupLba = mux(
+    final lookupLba = mux<Logic>(
       startNow,
       input('lba'),
-      mux(dropLookupArm, curLba, nextLba),
+      mux<Logic>(dropLookupArm, curLba, nextLba),
     ).named('read_lookup_lba');
     output('cache_lookup') <= startNow | goOnNow | dropLookupArm;
     output('cache_lookup_lba') <= lookupLba;
@@ -985,7 +985,7 @@ class MimicSdReadPath extends BridgeModule {
     final demandFill = (cacheMiss & ~multiReg).named('read_demand_fill');
 
     // The record. It goes out on the clock the lookup misses.
-    output('req_data') <= [curLba, reqWord0].swizzle();
+    output('req_data') <= [curLba, reqWord0].concat();
 
     // A HIT. The first word of the line is already on the read port of the
     // cache, because the lookup read it with the tag, so the card can open
@@ -1095,7 +1095,7 @@ class MimicSdReadPath extends BridgeModule {
     // state and the other two are decided in the idle state and at the end
     // bit of a block, and the card is in one state at a time.
     output('cache_fill_start') <= demandFill | fillIdle | fillGap;
-    output('cache_fill_lba') <= mux(demandFill, curLba, blockFillLba);
+    output('cache_fill_lba') <= mux<Logic>(demandFill, curLba, blockFillLba);
     output('cache_fill_word') <= input('data_word');
     output('cache_fill_push') <=
         ((loadFirst | loadNextFifo) & fillActive) | (dropPop & dropFill);
@@ -1103,7 +1103,7 @@ class MimicSdReadPath extends BridgeModule {
     // The word that goes out on DAT. A block that hit takes its words from
     // the cache and a block that answers a record takes them from the
     // channel.
-    final sendWord = mux(
+    final sendWord = mux<Logic>(
       fromCache,
       input('cache_word'),
       input('data_word'),
@@ -1113,10 +1113,10 @@ class MimicSdReadPath extends BridgeModule {
     // the first word. This is the byte order of every other value on the
     // CSR wire, and the runtime packs the block that way.
     output('tx_byte') <=
-        mux(
+        mux<Logic>(
           byteSel[1],
-          mux(byteSel[0], wordReg.slice(31, 24), wordReg.slice(23, 16)),
-          mux(byteSel[0], wordReg.slice(15, 8), wordReg.slice(7, 0)),
+          mux<Logic>(byteSel[0], wordReg.slice(31, 24), wordReg.slice(23, 16)),
+          mux<Logic>(byteSel[0], wordReg.slice(15, 8), wordReg.slice(7, 0)),
         );
 
     Sequential(
@@ -1187,7 +1187,7 @@ class MimicSdReadPath extends BridgeModule {
                 // to a record the card gave up on, and either way the card
                 // deals with it before it asks for anything new. The
                 // lookup then goes out at the end of the drop.
-                state < mux(gapBlock, stateDrop, stateLookup),
+                state < mux<Logic>(gapBlock, stateDrop, stateLookup),
                 If(
                   startDrop,
                   then: [
@@ -1465,7 +1465,7 @@ class MimicSdReadPath extends BridgeModule {
                         //
                         // The drop costs 128 SD clocks against the 4114
                         // that the block before it took.
-                        state < mux(gapBlock, stateDrop, stateLookup),
+                        state < mux<Logic>(gapBlock, stateDrop, stateLookup),
                         If(
                           goOnDrop,
                           then: [
@@ -1499,7 +1499,7 @@ class MimicSdReadPath extends BridgeModule {
                     // fill that was running stays invalid. The drop does
                     // not hold the card busy: a read may start in it.
                     state <
-                        mux(
+                        mux<Logic>(
                           ~fromCache & wordsLeft.neq(zeroWords),
                           stateDrop,
                           stateIdle,

@@ -162,8 +162,8 @@ class UsbLineHost {
     final rx = HarborUsbFsRx(name: name);
     rx.input('clk').srcConnection! <= clk;
     rx.input('reset').srcConnection! <= reset;
-    rx.input('dp').srcConnection! <= mux(oe, dpOut, Const(1));
-    rx.input('dn').srcConnection! <= mux(oe, dmOut, Const(0));
+    rx.input('dp').srcConnection! <= mux<Logic>(oe, dpOut, Const(1));
+    rx.input('dn').srcConnection! <= mux<Logic>(oe, dmOut, Const(0));
     return rx;
   }
 

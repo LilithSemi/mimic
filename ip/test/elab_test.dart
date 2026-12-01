@@ -12,6 +12,8 @@ import 'package:harbor/harbor.dart';
 import 'package:mimic/mimic.dart';
 import 'package:test/test.dart';
 
+import 'synth.dart';
+
 /// The default target a `mimic_genip` build resolves: the orangecrab-25f
 /// board catalog entry, whose pins carry the OrangeCrab USB pinout.
 HarborFpgaTarget _orangeCrabTarget() =>
@@ -33,7 +35,7 @@ void main() {
         expect(sv, contains('MimicUsbDevice'));
         expect(sv, contains('MimicUsbCmdEngine'));
         expect(sv, contains('HarborUsbFsDevice'));
-        expect(sv, contains('WishboneDecoder'));
+        expect(sv, contains('HarborWishboneFabric'));
       },
     );
 
@@ -535,10 +537,10 @@ void main() {
       // One handshake, not 128 synchronisers. A per-bit crossing would let
       // the card read a CSD that is part old and part new.
       expect(sv, contains('module HarborCdcHandshake'));
-      final cdcArgs = _instanceArgs(sv, 'HarborCdcHandshake  csd_cdc(');
+      final cdcArgs = _instanceArgs(sv, 'HarborCdcHandshake_W128  csd_cdc(');
       final capacityArgs = _instanceArgs(
         sv,
-        'HarborCdcHandshake  num_blocks_cdc(',
+        'HarborCdcHandshake_W128  num_blocks_cdc(',
       );
       final csrArgs = _instanceArgs(sv, 'MimicSdCard  mimic_sd_card(');
       final cardArgs = _instanceArgs(sv, 'MimicSdCardDevice  sd_card_device(');

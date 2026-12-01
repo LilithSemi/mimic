@@ -15,6 +15,8 @@ import 'package:mimic/mimic.dart';
 import 'package:rohd/rohd.dart';
 import 'package:test/test.dart';
 
+import 'synth.dart';
+
 /// The default target a `mimic_genip` build resolves.
 HarborFpgaTarget _orangeCrabTarget() =>
     resolveMimicTarget(board: 'orangecrab-25f');
@@ -651,10 +653,10 @@ void main() {
 
       final syncArgs = _instanceArgs(sv, 'MimicResetSync  sd_reset_sync(');
       final cardArgs = _instanceArgs(sv, 'MimicSdCardDevice  sd_card_device(');
-      final cdcArgs = _instanceArgs(sv, 'HarborCdcHandshake  csd_cdc(');
+      final cdcArgs = _instanceArgs(sv, 'HarborCdcHandshake_W128  csd_cdc(');
       final capacityArgs = _instanceArgs(
         sv,
-        'HarborCdcHandshake  num_blocks_cdc(',
+        'HarborCdcHandshake_W128  num_blocks_cdc(',
       );
       final syncReset = _argNet(syncArgs, 'reset');
       expect(

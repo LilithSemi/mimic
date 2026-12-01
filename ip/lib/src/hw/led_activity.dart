@@ -229,7 +229,7 @@ class MimicSdActivityLed extends BridgeModule {
     // The light is off while the domain is in reset, whatever the registers
     // hold. On the board build the domain reset is gated on the PLL lock,
     // so the LED is dark until the clock is good.
-    final lit = mux(reset, Const(0), litPhase).named('activity_lit');
+    final lit = mux<Logic>(reset, Const(0), litPhase).named('activity_lit');
     output('led') <= (activeLow ? ~lit : lit);
   }
 
