@@ -598,6 +598,11 @@ HarborSoC buildMimicSoc({
         board != null && sdClkPin != null && board.siteIsClockCapable(sdClkPin),
     name: 'sd_clk_buf',
   );
+  // A clock domain is what puts sd_clk into the ASIC SDC.
+  soc.addClockDomainFromNet(
+    HarborClockConfig.fixed(name: 'sd', frequency: mimicSdClockMaxHz),
+    sdClk,
+  );
   card.input('clk').srcConnection! <= sdClk;
 
   // The reset of the SD clock domain. The SoC domain reset cannot go
