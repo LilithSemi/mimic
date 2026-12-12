@@ -312,7 +312,11 @@ class MimicSdBlockCache extends BridgeModule {
       wrAddr: fillIndex,
       wrData: fillTag,
       rdEn: (lookup | inval).named('cache_tag_rd_en'),
-      rdAddr: mux(inval, invalIndex, lookupIndex).named('cache_tag_rd_addr'),
+      rdAddr: mux<Logic>(
+        inval,
+        invalIndex,
+        lookupIndex,
+      ).named('cache_tag_rd_addr'),
       name: 'cache_tag_ram',
     );
 
@@ -322,10 +326,10 @@ class MimicSdBlockCache extends BridgeModule {
     // The read address is COMBINATIONAL, because a block RAM registers the
     // address it is given: a register in front of it would add a second
     // clock to every word.
-    final rdAddrNext = mux(
+    final rdAddrNext = mux<Logic>(
       lookup,
-      [lookupIndex, zeroWord].swizzle(),
-      mux(rdNext, rdAddr + Const(1, width: rdAddr.width), rdAddr),
+      [lookupIndex, zeroWord].concat(),
+      mux<Logic>(rdNext, rdAddr + Const(1, width: rdAddr.width), rdAddr),
     ).named('cache_rd_addr_next');
     final dataRam = MimicBlockRam(
       clk,
@@ -333,7 +337,7 @@ class MimicSdBlockCache extends BridgeModule {
       width: 32,
       depth: this.lines * sdBlockWords,
       wrEn: fillTake,
-      wrAddr: [fillIndex, fillWord].swizzle().named('cache_wr_addr'),
+      wrAddr: [fillIndex, fillWord].concat().named('cache_wr_addr'),
       wrData: input('fill_word'),
       rdEn: (lookup | rdNext).named('cache_data_rd_en'),
       rdAddr: rdAddrNext,
@@ -346,7 +350,7 @@ class MimicSdBlockCache extends BridgeModule {
     Logic oneHot(Logic index, String name) => [
       for (var line = this.lines - 1; line >= 0; line--)
         index.eq(Const(line, width: indexBits)),
-    ].swizzle().named(name);
+    ].concat().named(name);
 
     final fillHot = oneHot(fillIndex, 'cache_fill_hot');
     final fillStartHot = oneHot(fillStartIndex, 'cache_fill_start_hot');
@@ -381,21 +385,21 @@ class MimicSdBlockCache extends BridgeModule {
     // same clock, and the CLEAR wins: a line that a write invalidates must
     // not come back valid, and a miss costs a round trip while stale data
     // costs correctness.
-    final setMask = mux(
+    final setMask = mux<Logic>(
       fillDone,
       fillHot,
       Const(0, width: this.lines),
     ).named('cache_valid_set');
-    final clearMask = mux(
+    final clearMask = mux<Logic>(
       invalAll,
       // Every bit set. `fill` repeats the VALUE across the width, so the
       // value has to be 1: `Const(0, fill: true)` is a word of zeros and
       // would clear nothing at all.
       Const(1, width: this.lines, fill: true),
-      mux(
+      mux<Logic>(
         fillStart,
         fillStartHot,
-        mux(invalMatch, lookHot, Const(0, width: this.lines)),
+        mux<Logic>(invalMatch, lookHot, Const(0, width: this.lines)),
       ),
     ).named('cache_valid_clear');
 

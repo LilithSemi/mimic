@@ -39,7 +39,8 @@ buildDartApplication (finalAttrs: {
   pubspecLock = lib.importJSON ../../ip/pubspec.lock.json;
 
   gitHashes = {
-    harbor = "sha256-CrtRfSxeyQu1yZ4HV62zalDjy14VVDx+08EJz3YB4A4=";
+    harbor = "sha256-ncWk58MivwaLjJCNyaeqoM7qLzs6HuP95WMdiVfAL4o=";
+    rohd_hcl = "sha256-scU9PpBkBrc8qJ/SZpvWCzrp3iDpcChXlS4GcGm7Q0k=";
   };
 
   dartEntryPoints."bin/mimic-genip" = "bin/mimic_genip.dart";
@@ -53,6 +54,7 @@ buildDartApplication (finalAttrs: {
       mimic-ip = finalAttrs.finalPackage;
     };
     mkFpga = callPackage ../mimic-fpga { };
+    mkAsic = callPackage ../mimic-asic { };
     shell = mkShell {
       name = "mimic-ip-dev-shell";
       packages = [

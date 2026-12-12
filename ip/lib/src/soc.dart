@@ -369,8 +369,15 @@ HarborFpgaTarget resolveMimicTarget({
     final site = catalog.pins[signal];
     if (site != null) aliased[port] = site;
   });
+  // Mimic has no DDR3 controller, so the DDR3 pads of a board stay out of
+  // the target. Harbor refuses DQS pads without a DLL mode, and Mimic has
+  // none to give.
   return _withMimicFpgaConstraints(
-    catalog.fpgaTarget(frequency: oscHz, extraPins: {...aliased, ...userPins}),
+    catalog.fpgaTarget(
+      pins: catalog.pins.keys.where((s) => !s.startsWith('sdram_')),
+      frequency: oscHz,
+      extraPins: {...aliased, ...userPins},
+    ),
   );
 }
 
@@ -495,10 +502,6 @@ HarborSoC buildMimicSoc({
   final soc = HarborSoC(
     name: name,
     compatible: 'lilithsemi,mimic',
-    busConfig: WishboneConfig(
-      addressWidth: mimicBusAddressWidth,
-      dataWidth: 32,
-    ),
     target: target,
     clocks: mimicClockConfigs(target, oscHz),
     // The OrangeCrab reset button, ORed into harbor's power-on reset. It only
@@ -595,6 +598,11 @@ HarborSoC buildMimicSoc({
         board != null && sdClkPin != null && board.siteIsClockCapable(sdClkPin),
     name: 'sd_clk_buf',
   );
+  // A clock domain is what puts sd_clk into the ASIC SDC.
+  soc.addClockDomainFromNet(
+    HarborClockConfig.fixed(name: 'sd', frequency: mimicSdClockMaxHz),
+    sdClk,
+  );
   card.input('clk').srcConnection! <= sdClk;
 
   // The reset of the SD clock domain. The SoC domain reset cannot go
@@ -657,7 +665,7 @@ HarborSoC buildMimicSoc({
           ).out;
       datLevels.add(pad);
     }
-    card.input('sd_dat_in').srcConnection! <= datLevels.rswizzle();
+    card.input('sd_dat_in').srcConnection! <= datLevels.rconcat();
   } else {
     const splitPorts = [
       'sd_cmd_in',
@@ -700,7 +708,7 @@ HarborSoC buildMimicSoc({
     sync.input('dst_reset').srcConnection! <= sysReset;
     pinSynced.add(sync.output('sync_out'));
   }
-  sdCard.input('dbg_pins').srcConnection! <= pinSynced.rswizzle();
+  sdCard.input('dbg_pins').srcConnection! <= pinSynced.rconcat();
 
   // `card_state` crosses from the SD clock domain into the SoC domain. The
   // two clocks are genuinely asynchronous, and the SD clock STOPS when the
@@ -724,7 +732,7 @@ HarborSoC buildMimicSoc({
     cardStateBits.add(sync.output('sync_out'));
   }
   // rswizzle puts element 0 in the LSB, which is the bit it came from.
-  sdCard.input('card_state').srcConnection! <= cardStateBits.rswizzle();
+  sdCard.input('card_state').srcConnection! <= cardStateBits.rconcat();
 
   // The four bring-up counters cross the same way `card_state` does, and
   // for a different reason. They are free-running counters, so neither

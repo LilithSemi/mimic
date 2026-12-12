@@ -40,6 +40,8 @@ import 'package:rohd/rohd.dart';
 import 'package:rohd_bridge/rohd_bridge.dart';
 import 'package:test/test.dart';
 
+import 'synth.dart';
+
 // Golden helpers (host-side, independent of the RTL).
 
 List<int> _le16(int v) => [v & 0xFF, (v >> 8) & 0xFF];
@@ -252,18 +254,18 @@ class _ReadPopSlave extends BridgeModule {
         (bus.adr.eq(Const(popAddr, width: config.addressWidth)) |
             bus.adr.eq(Const(snapshotPopAddr, width: config.addressWidth))) &
         bus.datMosi[0];
-    final fifoData = mux(
+    final fifoData = mux<Logic>(
       head.eq(Const(0, width: head.width)),
       Const(0x11223344, width: config.dataWidth),
       Const(0x55667788, width: config.dataWidth),
     );
-    final data = mux(
+    final data = mux<Logic>(
       bus.adr.eq(Const(snapshotAddr, width: config.addressWidth)),
       Const(1, width: config.dataWidth),
-      mux(
+      mux<Logic>(
         bus.adr.eq(Const(snapshotAddr + 4, width: config.addressWidth)),
         Const(0xA1B2C3D4, width: config.dataWidth),
-        mux(
+        mux<Logic>(
           bus.adr.eq(Const(snapshotAddr + 8, width: config.addressWidth)),
           Const(0x10203040, width: config.dataWidth),
           fifoData,

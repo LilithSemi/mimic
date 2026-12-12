@@ -538,7 +538,7 @@ class SdHost {
             ? cardDat!.value[i]
             : _datDrive[i],
     ];
-    return bits.rswizzle();
+    return bits.rconcat();
   }
 
   /// True while data frames use all four lines. The test sets it after the

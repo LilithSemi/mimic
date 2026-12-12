@@ -104,7 +104,7 @@ Logic _crc7Step(Logic state, Logic bit, String name) {
     (state[2] ^ feedback).named('${name}_bit3'),
     state.slice(1, 0),
     feedback,
-  ].swizzle().named(name);
+  ].concat().named(name);
 }
 
 /// Number of payload bytes in one SD data block.
@@ -184,7 +184,7 @@ Logic _crc16Step(Logic state, Logic bit, String name) {
     (state[4] ^ feedback).named('${name}_bit5'),
     state.slice(3, 0),
     feedback,
-  ].swizzle().named(name);
+  ].concat().named(name);
 }
 
 /// SD link layer: command framing and CRC7 checking, plus response send.
@@ -469,7 +469,7 @@ class MimicSdLink extends BridgeModule {
     final shiftNext = [
       rxShift.slice(sdCommandCrcBits - 2, 0),
       cmdIn,
-    ].swizzle().named('rx_shift_next');
+    ].concat().named('rx_shift_next');
 
     // startBit and rxActive are mutually exclusive, so these conditions can
     // sit side by side. The later ones win, which is what the end bit needs.
@@ -512,7 +512,7 @@ class MimicSdLink extends BridgeModule {
       If(
         crcPhase,
         then: [
-          rxCrcIn < [rxCrcIn.slice(5, 0), cmdIn].swizzle(),
+          rxCrcIn < [rxCrcIn.slice(5, 0), cmdIn].concat(),
         ],
       ),
       If(
@@ -588,9 +588,13 @@ class MimicSdLink extends BridgeModule {
     // 46 from the CRC7 and puts a 1 in bit 47. A long frame takes all 136
     // bits from the shift register, because the register that the caller
     // gave holds its own CRC7 and its own end bit already.
-    final txEndIndex = mux(txLong, txLongEnd, txShortEnd).named('tx_end');
+    final txEndIndex = mux<Logic>(
+      txLong,
+      txLongEnd,
+      txShortEnd,
+    ).named('tx_end');
     txLastBit <= txActive & txCount.eq(txEndIndex);
-    final txPayload = mux(
+    final txPayload = mux<Logic>(
       txLong,
       Const(1),
       txCount.lt(txCrcStart),
@@ -601,13 +605,17 @@ class MimicSdLink extends BridgeModule {
 
     // The CRC field of a short frame. An R3 has no CRC, so the field is
     // seven ones and a host must not check it.
-    final txCrcBit = mux(txFixedCrc, Const(1), txCrc[6]).named('tx_crc_bit');
+    final txCrcBit = mux<Logic>(
+      txFixedCrc,
+      Const(1),
+      txCrc[6],
+    ).named('tx_crc_bit');
 
     // The bit on the wire now.
-    final txBit = mux(
+    final txBit = mux<Logic>(
       txPayload,
       txShift[sdResponseLongBits - 1],
-      mux(txCount.lt(txEndIndex), txCrcBit, Const(1)),
+      mux<Logic>(txCount.lt(txEndIndex), txCrcBit, Const(1)),
     ).named('tx_bit');
 
     // The CRC7 reads the bit that goes out, so it uses the same step as the
@@ -621,11 +629,11 @@ class MimicSdLink extends BridgeModule {
     final txShiftNext = [
       txShift.slice(sdResponseLongBits - 2, 0),
       Const(0),
-    ].swizzle().named('tx_shift_next');
+    ].concat().named('tx_shift_next');
     final txCrcShift = [
       txCrc.slice(5, 0),
       Const(0),
-    ].swizzle().named('tx_crc_shift');
+    ].concat().named('tx_crc_shift');
 
     // The frame that resp_start loads.
     //
@@ -641,7 +649,7 @@ class MimicSdLink extends BridgeModule {
     // short frame with the reserved field and a computed CRC7.
     final respData = input('resp_data');
     final respKind = input('resp_kind');
-    final txField = mux(
+    final txField = mux<Logic>(
       respKind.eq(kindR1),
       respData.slice(
         sdCommandArgBits + sdCommandIndexBits - 1,
@@ -652,14 +660,14 @@ class MimicSdLink extends BridgeModule {
     final txHeader = [
       Const(0, width: sdResponseHeaderBits - sdCommandIndexBits),
       txField,
-    ].swizzle().named('tx_header');
+    ].concat().named('tx_header');
     final txLoadShort = [
       txHeader,
       respData.slice(sdCommandArgBits - 1, 0),
       Const(0, width: sdResponseLongBits - sdCommandCrcBits),
-    ].swizzle().named('tx_load_short');
-    final txLoadLong = [txHeader, respData].swizzle().named('tx_load_long');
-    final txLoad = mux(
+    ].concat().named('tx_load_short');
+    final txLoadLong = [txHeader, respData].concat().named('tx_load_long');
+    final txLoad = mux<Logic>(
       respKind.eq(kindR2),
       txLoadLong,
       txLoadShort,
@@ -698,7 +706,7 @@ class MimicSdLink extends BridgeModule {
     ]);
 
     // The bus rests high when the card does not drive it.
-    output('cmd_out') <= mux(txActive, txBit, Const(1));
+    output('cmd_out') <= mux<Logic>(txActive, txBit, Const(1));
     output('cmd_oe') <= txActive;
     output('resp_busy') <= txActive;
 
@@ -737,7 +745,7 @@ class MimicSdLink extends BridgeModule {
           stActive < Const(1),
           stCount < Const(0, width: stCountWidth),
           // Start bit 0, the three status bits, then the stop bit 1.
-          stShift < [Const(0), input('dat_status_code'), Const(1)].swizzle(),
+          stShift < [Const(0), input('dat_status_code'), Const(1)].concat(),
         ],
       ),
       If(
@@ -745,7 +753,7 @@ class MimicSdLink extends BridgeModule {
         then: [
           // The line rests high, so the shift register fills with ones.
           stShift <
-              [stShift.slice(sdStatusTokenBits - 2, 0), Const(1)].swizzle(),
+              [stShift.slice(sdStatusTokenBits - 2, 0), Const(1)].concat(),
           stCount < stCount + oneSt,
           If(
             stCount.eq(stLast),
@@ -834,13 +842,13 @@ class MimicSdLink extends BridgeModule {
     final drPayload = (drActive & ~drInCrc).named('dr_payload_phase');
     final drCrcPhase = (drActive & drInCrc).named('dr_crc_phase');
 
-    final drShiftNarrow = [drShift.slice(6, 0), dat0].swizzle();
+    final drShiftNarrow = [drShift.slice(6, 0), dat0].concat();
     final drShiftNext =
         (lines == 1
                 ? drShiftNarrow
-                : mux(
+                : mux<Logic>(
                     wide,
-                    [drShift.slice(3, 0), ...datLine.reversed].swizzle(),
+                    [drShift.slice(3, 0), ...datLine.reversed].concat(),
                     drShiftNarrow,
                   ))
             .named('dr_shift_next');
@@ -853,7 +861,7 @@ class MimicSdLink extends BridgeModule {
         [
           drCrcIn[i].slice(14, 0),
           datLine[i],
-        ].swizzle().named('dr_crc_in_next_$i'),
+        ].concat().named('dr_crc_in_next_$i'),
     ];
     // In the 1-bit mode only line 0 carries a CRC.
     var drCrcGood = drCrc[0].eq(drCrcInNext[0]);
@@ -863,7 +871,7 @@ class MimicSdLink extends BridgeModule {
 
     // drBit counts the clocks of one byte: 8 in the 1-bit mode, 2 in the
     // 4-bit mode.
-    final drLastBit = mux(
+    final drLastBit = mux<Logic>(
       wide,
       drBit.eq(Const(1, width: 3)),
       drBit.eq(Const(7, width: 3)),
@@ -1004,7 +1012,7 @@ class MimicSdLink extends BridgeModule {
     // which is the frame a card sends most.
     final dtLenLast = Logic(name: 'dt_len_last', width: byteWidth);
 
-    final dtLastBit = mux(
+    final dtLastBit = mux<Logic>(
       wide,
       dtBit.eq(Const(1, width: 3)),
       dtBit.eq(Const(7, width: 3)),
@@ -1037,7 +1045,7 @@ class MimicSdLink extends BridgeModule {
     final dtPayloadBit = [
       for (var i = 0; i < lines; i++)
         i == 0 && lines > 1
-            ? mux(wide, dtShift[4], dtShift[7])
+            ? mux<Logic>(wide, dtShift[4], dtShift[7])
             : dtShift[lines == 1 ? 7 : 4 + i],
     ];
 
@@ -1045,13 +1053,13 @@ class MimicSdLink extends BridgeModule {
     // is also what a released line reads.
     final dtBitOut = [
       for (var i = 0; i < lines; i++)
-        mux(
+        mux<Logic>(
           dtInStart,
           Const(0),
-          mux(
+          mux<Logic>(
             dtInPayload,
             dtPayloadBit[i],
-            mux(dtInCrc, dtCrc[i][sdDataCrcBits - 1], Const(1)),
+            mux<Logic>(dtInCrc, dtCrc[i][sdDataCrcBits - 1], Const(1)),
           ),
         ).named('dt_bit_out_$i'),
     ];
@@ -1060,13 +1068,13 @@ class MimicSdLink extends BridgeModule {
       for (var i = 0; i < lines; i++)
         _crc16Step(dtCrc[i], dtPayloadBit[i], 'dt_crc_step_$i'),
     ];
-    final dtShiftNarrow = [dtShift.slice(6, 0), Const(0)].swizzle();
+    final dtShiftNarrow = [dtShift.slice(6, 0), Const(0)].concat();
     final dtShiftNext =
         (lines == 1
                 ? dtShiftNarrow
-                : mux(
+                : mux<Logic>(
                     wide,
-                    [dtShift.slice(3, 0), Const(0, width: 4)].swizzle(),
+                    [dtShift.slice(3, 0), Const(0, width: 4)].concat(),
                     dtShiftNarrow,
                   ))
             .named('dt_shift_next');
@@ -1075,7 +1083,7 @@ class MimicSdLink extends BridgeModule {
         [
           dtCrc[i].slice(sdDataCrcBits - 2, 0),
           Const(0),
-        ].swizzle().named('dt_crc_shift_$i'),
+        ].concat().named('dt_crc_shift_$i'),
     ];
 
     Sequential(
@@ -1175,22 +1183,22 @@ class MimicSdLink extends BridgeModule {
     // already going out cannot be cut in half by a level that a card
     // personality holds. DAT1 to DAT3 carry a frame in the 4-bit mode and
     // are released at all other times.
-    final datBit = mux(
+    final datBit = mux<Logic>(
       dtActive,
       dtBitOut[0],
-      mux(stActive, stBit, ~input('dat_busy')),
+      mux<Logic>(stActive, stBit, ~input('dat_busy')),
     ).named('dat_bit');
     final wideActive = (dtActive & wide).named('dt_wide_active');
     output('dat_out') <=
         [
           for (var i = busWidth - 1; i >= 1; i--)
-            mux(wideActive, dtBitOut[i], Const(1)),
+            mux<Logic>(wideActive, dtBitOut[i], Const(1)),
           datBit,
-        ].swizzle();
+        ].concat();
     output('dat_oe') <=
         [
           for (var i = busWidth - 1; i >= 1; i--) wideActive,
           stActive | dtActive | input('dat_busy'),
-        ].swizzle();
+        ].concat();
   }
 }

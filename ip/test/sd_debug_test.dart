@@ -147,7 +147,7 @@ class _DebugBridge extends BridgeModule {
       sync.input('dst_reset').srcConnection! <= sysReset;
       stateBits.add(sync.output('sync_out'));
     }
-    csr.input('card_state').srcConnection! <= stateBits.rswizzle();
+    csr.input('card_state').srcConnection! <= stateBits.rconcat();
 
     // The four counters, each one crossed as a gray code.
     final dbg = <String, ({String cardPort, int width})>{

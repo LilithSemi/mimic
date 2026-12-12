@@ -109,8 +109,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/harbor"
-      ref: master
-      resolved-ref: ef4ec03a24c3b7d55fc5ee8841a7f8403b9ee095
+      ref: "feat/update-rohd"
+      resolved-ref: 637b15e2667084b204129ec42088a1f5edbe0584
       url: "https://git.lilithsemi.com/LilithSemi/harbor"
     source: git
     version: "0.0.1"
@@ -222,34 +222,43 @@ packages:
     dependency: "direct main"
     description:
       name: rohd
-      sha256: fd6eaac1dced99c6222e7e73a0c73f509bdf73f824215259b2a721964a275a26
+      sha256: cdf63c3e2bec98d119b8990bdc64db9e29556f4b3a2fc3b7ed8a1a246112a360
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.10"
+    version: "0.7.5"
   rohd_bridge:
     dependency: "direct main"
     description:
       name: rohd_bridge
-      sha256: "447f6824f010b0cbcb47c57a314dfe1f77d6d230738a592d21a063a5bb6c72ab"
+      sha256: cc5cb95e3813f340535140bc20c69dead042d5a92ef3bf538800e1ecd69eb40e
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.3"
+    version: "0.3.0"
   rohd_hcl:
     dependency: "direct main"
     description:
-      name: rohd_hcl
-      sha256: "2f97380982453f491a1eafb5349046e7f679a937825fcee7f42bdc7c2df1b8df"
+      path: "."
+      ref: "v0.3.0"
+      resolved-ref: b02ce62b13f27efc04bee5fd0e31847d861b5e52
+      url: "https://github.com/intel/rohd-hcl"
+    source: git
+    version: "0.3.0"
+  rohd_hierarchy:
+    dependency: transitive
+    description:
+      name: rohd_hierarchy
+      sha256: c49d0158a8d72f317da53d6a6ad8a63734ac9407a28b0ff81973609abb066179
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.1"
+    version: "0.1.2"
   rohd_vf:
     dependency: transitive
     description:
       name: rohd_vf
-      sha256: "4034618094c7b31914952f19465680ce9424c04e419c7a9150c716fc3b9b83e4"
+      sha256: "2fdcf77936fa7c9c65b748f12cd94e32ded83f100a41a9dd260f76ba3532f642"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.0"
+    version: "0.7.0"
   shelf:
     dependency: transitive
     description:

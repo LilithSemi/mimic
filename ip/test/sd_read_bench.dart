@@ -259,7 +259,7 @@ class SdReadBridge extends BridgeModule {
       sync.input('dst_reset').srcConnection! <= reset;
       stateBits.add(sync.output('sync_out'));
     }
-    csr.input('card_state').srcConnection! <= stateBits.rswizzle();
+    csr.input('card_state').srcConnection! <= stateBits.rconcat();
 
     final dbg = <String, ({String cardPort, int width})>{
       'dbg_sd_clk': (cardPort: 'dbg_sd_clk_gray', width: sdDbgClkBits),

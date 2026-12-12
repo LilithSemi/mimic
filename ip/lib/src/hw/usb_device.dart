@@ -462,7 +462,7 @@ class MimicUsbDescriptorRom extends BridgeModule {
 
     Logic lengthLocal = Const(0, width: 16);
     for (var i = 0; i < descriptors.length; i++) {
-      lengthLocal = mux(
+      lengthLocal = mux<Logic>(
         matches[i],
         Const(descriptors[i].bytes.length, width: 16),
         lengthLocal,
@@ -475,13 +475,13 @@ class MimicUsbDescriptorRom extends BridgeModule {
       final bytes = descriptors[i].bytes;
       Logic byteSel = Const(0, width: 8);
       for (var off = 0; off < bytes.length; off++) {
-        byteSel = mux(
+        byteSel = mux<Logic>(
           offset.eq(Const(off, width: 8)),
           Const(bytes[off], width: 8),
           byteSel,
         );
       }
-      dataLocal = mux(matches[i], byteSel, dataLocal);
+      dataLocal = mux<Logic>(matches[i], byteSel, dataLocal);
     }
     output('data') <= dataLocal;
   }
@@ -702,7 +702,7 @@ class MimicUsbCmdEngine extends BridgeModule {
       wordAddr = [
         addr.slice(aw - 1, wordShift),
         Const(0, width: wordShift),
-      ].swizzle();
+      ].concat();
     }
     // READ_POP_STREAM packs its explicit pop register in the high 16 bits.
     // The bus address width is at most 16 for this encoding.
@@ -744,7 +744,7 @@ class MimicUsbCmdEngine extends BridgeModule {
     // The byte of the latched read word selected by the current lane.
     Logic rdByte = rdWord.slice(7, 0);
     for (var lane = 0; lane < bytesPerWord; lane++) {
-      rdByte = mux(
+      rdByte = mux<Logic>(
         laneSel.eq(Const(lane, width: laneSel.width)),
         rdWord.slice(lane * 8 + 7, lane * 8),
         rdByte,
@@ -985,7 +985,7 @@ class MimicUsbCmdEngine extends BridgeModule {
                       // next word writes the same register. Count still
                       // advances so `len` bytes terminate.
                       addr <
-                          mux(
+                          mux<Logic>(
                             isStream,
                             addr,
                             (addr + Const(bytesPerWord, width: 32)) &
@@ -1017,7 +1017,7 @@ class MimicUsbCmdEngine extends BridgeModule {
                       stbReg < Const(0),
                       rdWord < bus.datMiso,
                       state <
-                          mux(
+                          mux<Logic>(
                             isReadPop | (isReadThenPop & finalReadWord),
                             Const(_stRdPopIssue, width: 4),
                             Const(_stRdEmit, width: 4),
@@ -1131,7 +1131,7 @@ class MimicUsbCmdEngine extends BridgeModule {
     // grows by one byte per word. With the valid tracking the state, the
     // offer and the byte can never disagree.
     output('resp_data') <=
-        mux(state.eq(Const(_stRdEmit, width: 4)), rdByte, respDataReg);
+        mux<Logic>(state.eq(Const(_stRdEmit, width: 4)), rdByte, respDataReg);
     output('resp_valid') <= state.eq(Const(_stRdEmit, width: 4));
     output('resp_last') <=
         (state.eq(Const(_stRdEmit, width: 4)) &
@@ -1341,7 +1341,7 @@ class MimicUsbDevice extends BridgeModule {
     // first packet arrives. The command engine samples cmd_data only while
     // cmd_valid is high, but an OR with the testbench port would still carry
     // that X into the engine. The mask keeps the OR clean.
-    final devCmdData = mux(
+    final devCmdData = mux<Logic>(
       ep0.output('cmd_valid'),
       ep0.output('cmd_data'),
       Const(0, width: 8),

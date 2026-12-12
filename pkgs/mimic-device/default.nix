@@ -12,6 +12,7 @@ lib.extendMkDerivation {
     "target"
     "pdkRoot"
     "pins"
+    "cacheLines"
   ];
 
   extendDrvArgs =
@@ -22,10 +23,13 @@ lib.extendMkDerivation {
       target ? null,
       pdkRoot ? null,
       pins ? [ ],
+      # Lines of the SD block cache. Null keeps the genip default.
+      cacheLines ? null,
       ...
     }@args:
     let
-      option = flag: value: lib.optionalString (value != null) "${flag} ${lib.escapeShellArg value}";
+      option =
+        flag: value: lib.optionalString (value != null) "${flag} ${lib.escapeShellArg (toString value)}";
       pinFlags = lib.concatMapStringsSep " " (pin: "--pin ${lib.escapeShellArg pin}") pins;
     in
     builtins.removeAttrs args [
@@ -33,6 +37,7 @@ lib.extendMkDerivation {
       "target"
       "pdkRoot"
       "pins"
+      "cacheLines"
     ]
     // {
       inherit name;
@@ -47,6 +52,7 @@ lib.extendMkDerivation {
           ${option "--board" board} \
           ${option "--target" target} \
           ${option "--pdk-root" pdkRoot} \
+          ${option "--cache-lines" cacheLines} \
           ${pinFlags}
         runHook postBuild
       '';
@@ -59,6 +65,7 @@ lib.extendMkDerivation {
           target
           pdkRoot
           pins
+          cacheLines
           ;
       }
       // (args.passthru or { });

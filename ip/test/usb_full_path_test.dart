@@ -29,6 +29,9 @@ import 'usb_host_model.dart';
 
 void main() {
   tearDown(() async {
+    // ROHD 0.7 waits for the next tick after a clock edge. A reset of a
+    // simulation that still runs leaves that wait with no tick.
+    if (!Simulator.simulationHasEnded) await Simulator.endSimulation();
     await Simulator.reset();
   });
 

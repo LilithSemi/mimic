@@ -329,20 +329,25 @@ class MimicSdCardDevice extends BridgeModule {
     // them directly. The mode changes only between frames, while every
     // output rests at the same level in both paths.
     Logic pick(Logic negedgeValue, String linkPort) => highSpeed
-        ? mux(fsm.output('high_speed'), link.output(linkPort), negedgeValue)
+        ? mux<Logic>(
+            fsm.output('high_speed'),
+            link.output(linkPort),
+            negedgeValue,
+          )
         : negedgeValue;
     // Hold the external bus released while reset stands. This also covers a
     // clock that has not produced its first falling edge yet.
-    output('sd_cmd_out') <= mux(reset, Const(1), pick(cmdOut, 'cmd_out'));
-    output('sd_cmd_oe') <= mux(reset, Const(0), pick(cmdOe, 'cmd_oe'));
+    output('sd_cmd_out') <=
+        mux<Logic>(reset, Const(1), pick(cmdOut, 'cmd_out'));
+    output('sd_cmd_oe') <= mux<Logic>(reset, Const(0), pick(cmdOe, 'cmd_oe'));
     output('sd_dat_out') <=
-        mux(
+        mux<Logic>(
           reset,
           Const(1, width: busWidth, fill: true),
           pick(datOut, 'dat_out'),
         );
     output('sd_dat_oe') <=
-        mux(reset, Const(0, width: busWidth), pick(datOe, 'dat_oe'));
+        mux<Logic>(reset, Const(0, width: busWidth), pick(datOe, 'dat_oe'));
     fsm.input('dat_frame_done').srcConnection! <= link.output('dat_tx_done');
 
     // The command path, link to state machine. The four signals belong to
@@ -465,7 +470,7 @@ class MimicSdCardDevice extends BridgeModule {
       ],
     );
     final headEmpty = (~headValid).named('tag_head_empty');
-    final blockTag = mux(
+    final blockTag = mux<Logic>(
       headValid,
       headTag,
       Const(sdRequestSeqNone, width: sdRequestSeqBits),
@@ -475,7 +480,7 @@ class MimicSdCardDevice extends BridgeModule {
     // address at all, so a block that arrives with nothing in the channel
     // is a block nobody can place and the card throws it away, which is
     // what it has always done with an untagged block.
-    final blockFillLba = mux(
+    final blockFillLba = mux<Logic>(
       headValid,
       headFillLba,
       Const(0, width: sdCommandArgBits),
@@ -668,9 +673,13 @@ class MimicSdCardDevice extends BridgeModule {
     // takes the card out of the data state.
     link.input('dat_tx_abort').srcConnection! <= fsm.output('read_abort');
     link.input('dat_tx_byte').srcConnection! <=
-        mux(regBusy, regTx.output('tx_byte'), readPath.output('tx_byte'));
+        mux<Logic>(
+          regBusy,
+          regTx.output('tx_byte'),
+          readPath.output('tx_byte'),
+        );
     link.input('dat_tx_len').srcConnection! <=
-        mux(
+        mux<Logic>(
           regBusy,
           regTx.output('tx_len'),
           Const(sdBlockBytes, width: sdDataTxLenBits),
@@ -686,7 +695,7 @@ class MimicSdCardDevice extends BridgeModule {
     // request.
     final writeReqValid = writePath.output('req_valid').named('write_req_go');
     output('req_data') <=
-        mux(
+        mux<Logic>(
           writeReqValid,
           writePath.output('req_data'),
           readPath.output('req_data'),
@@ -788,7 +797,7 @@ class MimicSdCardDevice extends BridgeModule {
         ),
       ],
     );
-    output('read_timeout_toggle') <= mux(reset, Const(0), timeoutToggle);
+    output('read_timeout_toggle') <= mux<Logic>(reset, Const(0), timeoutToggle);
 
     // The write timeout event, published the same way and for the same
     // reason.
@@ -805,7 +814,8 @@ class MimicSdCardDevice extends BridgeModule {
         ),
       ],
     );
-    output('write_timeout_toggle') <= mux(reset, Const(0), writeTimeoutToggle);
+    output('write_timeout_toggle') <=
+        mux<Logic>(reset, Const(0), writeTimeoutToggle);
 
     // The destination register of the CSD crossing. All 128 bits load
     // together on one clock, so this register never holds part of one
@@ -939,6 +949,6 @@ class MimicSdCardDevice extends BridgeModule {
     // Held at 0 while the domain is in reset, the same way `card_state` and
     // the gray words are. The gate adds no edge of its own, because the
     // register already holds 0 when the reset releases.
-    output('sd_activity_toggle') <= mux(reset, Const(0), activityToggle);
+    output('sd_activity_toggle') <= mux<Logic>(reset, Const(0), activityToggle);
   }
 }

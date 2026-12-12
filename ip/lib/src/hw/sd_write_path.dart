@@ -371,7 +371,7 @@ class MimicSdWritePath extends BridgeModule {
     final oneSeq = Const(1, width: sdRequestSeqBits);
     final lastSeq = Const(1, width: sdRequestSeqBits, fill: true);
     final firstSeq = Const(sdRequestSeqNone + 1, width: sdRequestSeqBits);
-    final seqNext = mux(
+    final seqNext = mux<Logic>(
       seq.eq(lastSeq),
       firstSeq,
       seq + oneSeq,
@@ -427,7 +427,7 @@ class MimicSdWritePath extends BridgeModule {
     final pushWord = [
       input('rx_byte'),
       accum,
-    ].swizzle().named('write_push_word');
+    ].concat().named('write_push_word');
     final pushNow = (inRecv & input('rx_byte_valid') & lastByteOfWord).named(
       'write_push_now',
     );
@@ -448,7 +448,7 @@ class MimicSdWritePath extends BridgeModule {
 
     // The record. It carries ONE block, the tag of this write and the
     // opcode that says whether the runtime writes the block or drops it.
-    final reqOp = mux(
+    final reqOp = mux<Logic>(
       input('rx_crc_ok'),
       Const(sdRequestOpWriteBlocks, width: sdRequestOpBits),
       Const(sdRequestOpWriteDiscard, width: sdRequestOpBits),
@@ -458,15 +458,15 @@ class MimicSdWritePath extends BridgeModule {
       seq,
       input('epoch'),
       reqOp,
-    ].swizzle().named('write_req_word0');
-    output('req_data') <= [lbaReg, reqWord0].swizzle();
+    ].concat().named('write_req_word0');
+    output('req_data') <= [lbaReg, reqWord0].concat();
     output('req_valid') <= blockEnd;
 
     // The CRC status token. It goes out one clock after the end bit, which
     // gives the two clock gap (Nwr) the specification asks for.
     output('status_send') <= inToken;
     output('status_code') <=
-        mux(
+        mux<Logic>(
           crcGood,
           Const(sdStatusCodeAccepted, width: sdStatusCodeBits),
           Const(sdStatusCodeCrcError, width: sdStatusCodeBits),
@@ -563,7 +563,7 @@ class MimicSdWritePath extends BridgeModule {
         If(
           inRecv & input('rx_byte_valid'),
           then: [
-            accum < [input('rx_byte'), accum.slice(23, 8)].swizzle(),
+            accum < [input('rx_byte'), accum.slice(23, 8)].concat(),
             byteSel < byteSel + oneByteSel,
             rxOpen < Const(1),
           ],

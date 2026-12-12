@@ -14,10 +14,13 @@ dependencies:
     git:
       url: https://git.lilithsemi.com/LilithSemi/harbor
       path: packages/harbor
-      ref: master
-  rohd: ^0.6.8
-  rohd_hcl: ^0.2.1
-  rohd_bridge: ^0.2.2
+      ref: feat/update-rohd
+  rohd: ^0.7.1
+  rohd_hcl:
+    git:
+      url: https://github.com/intel/rohd-hcl
+      ref: v0.3.0
+  rohd_bridge: ^0.3.0
 
 dev_dependencies:
   lints: ^6.0.0

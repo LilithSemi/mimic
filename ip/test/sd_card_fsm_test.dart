@@ -33,7 +33,7 @@ SdCommandDecision _echoDecode(SdDecodeInputs inputs) => SdCommandDecision(
     Const(0, width: sdResponseRegBits - sdCommandIndexBits - sdCardStatusBits),
     inputs.index,
     inputs.status,
-  ].swizzle(),
+  ].concat(),
   nextState: inputs.arg.slice(sdCardStateBits - 1, 0),
 );
 
