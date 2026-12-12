@@ -132,6 +132,7 @@
                 inherit (pkgs) mimic-ip;
                 sky130-pdk = pkgs.sky130-pdk or null;
                 gf180mcu-pdk = pkgs.gf180mcu-pdk or null;
+                asix = pkgs.asix or null;
               };
               devicePackages = pkgs.lib.concatMapAttrs (
                 name: config:
@@ -142,6 +143,16 @@
                   "${name}-bitstream" = pkgs.mimic-ip.mkFpga {
                     ip = config.ip;
                   };
+                }
+                // pkgs.lib.optionalAttrs (config.kind == "asic") {
+                  "${name}-asic" = pkgs.mimic-ip.mkAsic (
+                    {
+                      inherit (config) ip pdk;
+                    }
+                    // pkgs.lib.optionalAttrs (config ? fab) {
+                      inherit (config) fab fabSlot;
+                    }
+                  );
                 }
               ) devices;
             in

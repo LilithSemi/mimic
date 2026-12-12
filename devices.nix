@@ -4,6 +4,7 @@
   mimic-ip,
   sky130-pdk ? null,
   gf180mcu-pdk ? null,
+  asix ? null,
 }:
 {
   orangecrab-25f = {
@@ -15,7 +16,7 @@
   };
 
   sky130-hd = {
-    kind = "pdk";
+    kind = "asic";
     ip = mimic-ip.mkDevice {
       name = "mimic-sky130-hd";
       target = "sky130:hd";
@@ -27,7 +28,7 @@
   };
 
   gf180mcu-3v3 = {
-    kind = "pdk";
+    kind = "asic";
     ip = mimic-ip.mkDevice {
       name = "mimic-gf180mcu-3v3";
       target = "gf180mcu:3v3";
@@ -35,5 +36,7 @@
       pdkRoot = "${gf180mcu-pdk}/${gf180mcu-pdk.pdkPath}";
     };
     pdk = gf180mcu-pdk;
+    fab = asix.fabs.wafer-space.gf180mcuD;
+    fabSlot = "1x1";
   };
 }
