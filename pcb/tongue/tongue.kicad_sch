@@ -1,0 +1,999 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0674af8b-19b8-4fd5-8a96-d5e9889d1912")
+	(paper "A5")
+	(title_block
+		(title "Mimic microSD tongue")
+		(date "2026-12-11")
+		(rev "r0.1-dev")
+		(company "LilithSemi")
+		(comment 1 "Plugs into a host microSD slot. A 16 pin 0.5 mm type A FFC connects J1 to J4 on the Mimic board.")
+	)
+	(lib_symbols
+		(symbol "Connector_Generic_MountingPin:Conn_01x16_MountingPin"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x16_MountingPin"
+				(at 1.27 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connectable mounting pin connector, single row, 01x16, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x16_MountingPin_1_1"
+				(rectangle
+					(start -1.27 19.05)
+					(end 1.27 -21.59)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 17.907)
+					(end 0 17.653)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 15.367)
+					(end 0 15.113)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 12.827)
+					(end 0 12.573)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 10.287)
+					(end 0 10.033)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -12.573)
+					(end 0 -12.827)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -15.113)
+					(end 0 -15.367)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -17.653)
+					(end 0 -17.907)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -20.193)
+					(end 0 -20.447)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -22.352) (xy 1.016 -22.352)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "Mounting"
+					(at 0 -21.971 0)
+					(effects
+						(font
+							(size 0.381 0.381)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 17.78 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 15.24 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 12.7 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 10.16 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -12.7 0)
+					(length 3.81)
+					(name "Pin_13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -15.24 0)
+					(length 3.81)
+					(name "Pin_14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -17.78 0)
+					(length 3.81)
+					(name "Pin_15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -20.32 0)
+					(length 3.81)
+					(name "Pin_16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -25.4 90)
+					(length 3.048)
+					(name "MountPin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x08"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x08"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x08_1_1"
+				(rectangle
+					(start -1.27 8.89)
+					(end 1.27 -11.43)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol (lib_id "Connector_Generic_MountingPin:Conn_01x16_MountingPin") (at 63.5 50.8 0) (unit 1) (body_style 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+		(uuid "d323673d-a676-494f-b4c1-4ba80a0faae6")
+		(property "Reference" "J1" (at 66.04 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "FH12-16S-0.5SH" (at 66.04 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Mfg" "Hirose" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "PN" "FH12-16S-0.5SH(55)" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C596731" (at 63.5 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "tongue" (path "/0674af8b-19b8-4fd5-8a96-d5e9889d1912" (reference "J1") (unit 1))))
+	)
+	(symbol (lib_id "Connector_Generic:Conn_01x08") (at 114.3 50.8 0) (unit 1) (body_style 1)
+		(exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no)
+		(uuid "a361673e-695e-4a1b-a0e5-9538b3952488")
+		(property "Reference" "J2" (at 116.84 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "microSD contacts" (at 116.84 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "mimic_tongue:MicroSD_Card_Contacts" (at 114.3 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 114.3 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "tongue" (path "/0674af8b-19b8-4fd5-8a96-d5e9889d1912" (reference "J2") (unit 1))))
+	)
+	(global_label "GND" (shape bidirectional) (at 58.42 33.02 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "941f175c-1278-4b39-ba8d-9f77ae44a87d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 33.02 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_CLK" (shape bidirectional) (at 58.42 35.56 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3969af7b-c98c-4be0-bbc3-008747375d3a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 35.56 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 38.10 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3ac5da69-e0c8-4bd7-afc8-c5734eb5db42") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 38.10 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_CMD" (shape bidirectional) (at 58.42 40.64 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dda2923e-11cd-4874-86aa-9c9d16cc408f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 40.64 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 43.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "073d37c6-3acd-419c-a510-3bc59a33e0ef") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT0" (shape bidirectional) (at 58.42 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "748036aa-8ada-40da-98aa-d742b4f814d4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 45.72 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT1" (shape bidirectional) (at 58.42 48.26 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4617bb58-47a0-4883-9771-33f165d1d843") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 50.80 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "95b4d16e-63f3-4575-8b0f-11cf6eb812e9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 50.80 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT2" (shape bidirectional) (at 58.42 53.34 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bf6c08f7-6dbb-458d-9018-8073e242ebef") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT3" (shape bidirectional) (at 58.42 55.88 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "87c15974-892d-4010-a4fd-d84585ded1bc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 58.42 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "be0a8e80-6d93-459a-a284-0833bc1a398b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 58.42 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_VDD" (shape bidirectional) (at 58.42 60.96 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1ae3756f-9203-45b3-b9be-f7e9b40ab69f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 63.50 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ec527d09-9ef2-4db8-ad25-413de4a821b1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 63.50 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 66.04 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0b38402a-f6d3-4f06-8f4d-c8274ad1e17d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 66.04 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 68.58 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3d084cb6-e014-4716-863f-9f22ed4e8207") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 68.58 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 58.42 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "31577116-efbd-4aec-97c4-b2be48634bee") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 71.12 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 63.5 76.2 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b2a1432c-1012-446a-80fd-cee8d8b642f8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 63.5 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT2" (shape bidirectional) (at 109.22 43.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e8b1dfb6-c79d-413e-aee8-72bb3f91bdc3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT3" (shape bidirectional) (at 109.22 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d93d43cc-ef97-4ca8-af42-34076d6ccf2f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 45.72 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_CMD" (shape bidirectional) (at 109.22 48.26 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b0ffdb3d-3202-4a7b-8731-b810bed5159e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_VDD" (shape bidirectional) (at 109.22 50.80 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3f0d22ea-9f1f-4cb3-9667-08137a459e41") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 50.80 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_CLK" (shape bidirectional) (at 109.22 53.34 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3223d903-eb82-4de2-8344-dc9b3c645835") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "GND" (shape bidirectional) (at 109.22 55.88 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e94bd99b-8196-4ecb-a242-382ce466996a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT0" (shape bidirectional) (at 109.22 58.42 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "47c2ae2b-0dbb-4ba1-9b90-b7b8a67b1fa3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 58.42 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(global_label "SDC_DAT1" (shape bidirectional) (at 109.22 60.96 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2ed96ee8-5d88-45d1-a028-bfff4617ecf1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 109.22 60.96 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(sheet_instances (path "/" (page "1")))
+	(embedded_fonts no)
+)

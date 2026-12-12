@@ -34,6 +34,15 @@ stdenvNoCC.mkDerivation {
       mimic.kicad_pcb
     kicad-cli pcb export drill --output gerbers/ mimic.kicad_pcb
 
+    mkdir -p tongue-gerbers
+    kicad-cli pcb drc --schematic-parity --output reports/tongue-drc.rpt tongue/tongue.kicad_pcb
+    kicad-cli sch erc --output reports/tongue-erc.rpt tongue/tongue.kicad_sch
+    kicad-cli sch export pdf --output tongue-schematic.pdf tongue/tongue.kicad_sch
+    kicad-cli pcb export gerbers --output tongue-gerbers/ \
+      --layers F.Cu,B.Cu,F.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts \
+      tongue/tongue.kicad_pcb
+    kicad-cli pcb export drill --output tongue-gerbers/ tongue/tongue.kicad_pcb
+
     runHook postBuild
   '';
 
@@ -41,7 +50,7 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
 
     mkdir -p "$out"
-    cp -r gerbers reports mimic-schematic.pdf "$out/"
+    cp -r gerbers tongue-gerbers reports mimic-schematic.pdf tongue-schematic.pdf "$out/"
 
     runHook postInstall
   '';

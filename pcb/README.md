@@ -133,6 +133,22 @@ Order the JLC04161H-7628 stack-up with impedance control:
 - Do not list the B.Cu part of the pair. It is not a controlled pair.
 - Tent or plug the four GND vias in the U14 exposed pad.
 
+## microSD tongue
+
+`tongue/` is a second board. Its front 15 mm has the microSD card shape and
+plugs into the host slot. J2 is the 8 contacts on F.Cu. J1 is a FH12-16 on
+the tail. A 16 pin 0.5 mm FFC connects J1 to J4 on the Mimic board.
+
+- Use a type A FFC (contacts on the same side at both ends). J1 pin n
+  connects to J4 pin 17 - n.
+- The contact positions come from the microSD drawing: pitch 1.1 mm, pads
+  0.8 x 2.9 mm, 1.1 mm from the front edge. VDD and VSS are 0.3 mm longer
+  toward the front edge. There is no top copper pour near the contacts.
+- CLK, DAT2, DAT3 and VDD cross under the other lines on B.Cu.
+- Order 2 layers, ENIG, 0.8 mm. The card is 0.7 +-0.1 mm at the contacts.
+  If a host slot is too tight, use 0.6 mm.
+- Solder J1 by hand or order it as PCBA with LCSC part C596731.
+
 ## Origin and modifications
 
 This hardware design is based on

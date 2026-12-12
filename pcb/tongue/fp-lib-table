@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Connector_FFC-FPC")(type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/Connector_FFC-FPC.pretty")(options "")(descr ""))
+  (lib (name "mimic_tongue")(type "KiCad")(uri "${KIPRJMOD}/mimic_tongue.pretty")(options "")(descr "Mimic tongue parts"))
+)
